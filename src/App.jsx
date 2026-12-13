@@ -1,4 +1,5 @@
 import { useState } from "react";
+import banks from "./../data/banks.js";
 import "./App.css";
 
 function App() {
@@ -6,116 +7,145 @@ function App() {
   const [cvv2, setCvv2] = useState("");
   const [expireMonth, setExpireMonth] = useState("");
   const [expireYear, setExpireYear] = useState("");
+  const [bank, setBank] = useState("");
+
+  const findBankByNumber = () => {
+    if (cardNumber.length > 6) {
+      const firstSixDigits = cardNumber.slice(0, 6);
+      const mainBank = banks[firstSixDigits];
+      setBank(mainBank);
+    } else {
+      setBank("");
+    }
+  };
   return (
     <>
       <div id="form-root">
         <div id="credit-card">
-          <div class="card-header">
-            <div class="card-price-field">
-              <span> مبلغ خرید: </span>
-              <span class="payment-price"> 250,000 </span>
-              <span>تومان</span>
-            </div>
+          <div className="card-header">
+            {bank ? (
+              <div className="card-price-field">
+                {/* <span> بانک شما: </span> */}
+                <span className="payment-price"> {bank} </span>
+                {/* <span>تومان</span> */}
+              </div>
+            ) : null}
           </div>
-          <div class="card-content">
-            <div id="cardNumber-field" class="field!">
-              <p class="field-label">شماره کارت:</p>
-              <div class="card-number-field">
-                <p class="cardNumber-is-empty card-text-area"></p>
+          <div className="card-content">
+            <div id="cardNumber-field" className="field!">
+              <p className="field-label">شماره کارت:</p>
+              <div className="card-number-field">
+                <p
+                  className={
+                    cardNumber ? "card-text-area" : "cardNumber-is-empty"
+                  }
+                >
+                  {cardNumber}
+                </p>
               </div>
             </div>
-            <div class="grid grid-cols-2 w-full! mt-6">
-              <div id="cvv2-field" class="field">
-                <p class="field-label">شماره CVV2:</p>
-                <div class="card-cvv2-field">
-                  <p class="cvv2-is-empty card-text-area"></p>
+            <div className="grid grid-cols-2 w-full! mt-6">
+              <div id="cvv2-field" className="field">
+                <p className="field-label">شماره CVV2:</p>
+                <div className="card-cvv2-field">
+                  <p className={cvv2 ? "card-text-area" : "ccv2-is-empty"}>
+                    {cvv2}
+                  </p>
                 </div>
               </div>
-              <div class="grid max-w-max grid-cols-2 justify-end ms-auto! gap-2">
-                <div id="expire-month-field" class="field">
-                  <p class="field-label">ماه انقضا:</p>
-                  <div class="card-expireDate-field">
-                    <p class="expireDate-is-empty card-text-area"></p>
+              <div className="grid max-w-max grid-cols-2 justify-end ms-auto! gap-2">
+                <div id="expire-month-field" className="field">
+                  <p className="field-label">ماه انقضا:</p>
+                  <div className="card-expireDate-field">
+                    <p
+                      className={
+                        expireMonth ? "card-text-area" : "expireDate-is-empty"
+                      }
+                    >
+                      {expireMonth}
+                    </p>
                   </div>
                 </div>
-                <div id="expire-date-field" class="field">
-                  <p class="field-label">سال انقضا:</p>
-                  <div class="card-expireDate-field">
-                    <p class="expireDate-is-empty card-text-area"></p>
+                <div id="expire-date-field" className="field">
+                  <p className="field-label">سال انقضا:</p>
+                  <div className="card-expireDate-field">
+                    <p
+                      className={
+                        expireYear ? "card-text-area" : "expireDate-is-empty"
+                      }
+                    >
+                      {expireYear}
+                    </p>
                   </div>
                 </div>
               </div>
             </div>
           </div>
         </div>
-        <div class="form-body">
+        <div className="form-body">
           <div>
-            <label for="first-digits" class="form-label">
+            <label htmlFor="first-digits" className="form-label">
               {" "}
               شماره کارت:{" "}
             </label>
-            <div dir="ltr" class="form-cardNumber">
+            <div dir="ltr" className="form-cardNumber">
               <input
+                value={cardNumber}
+                onChange={(e) => {
+                  setCardNumber(e.target.value);
+                  findBankByNumber();
+                }}
                 id="first-digits"
                 placeholder="****"
                 type="number"
-                class="cardNumber-input"
-              />
-              <input
-                placeholder="****"
-                type="number"
-                class="cardNumber-input"
-              />
-              <input
-                placeholder="****"
-                type="number"
-                class="cardNumber-input"
-              />
-              <input
-                placeholder="****"
-                type="number"
-                class="cardNumber-input"
+                className="cardNumber-input"
               />
             </div>
           </div>
-          <div class="w-full!">
-            <label for="cvv2-num" class="form-label">
+          <div className="w-full!">
+            <label htmlFor="cvv2-num" className="form-label">
               {" "}
               CVV2:{" "}
             </label>
-            <div class="w-full">
+            <div className="w-full">
               <input
+                value={cvv2}
+                onChange={(e) => setCvv2(e.target.value)}
                 placeholder="***"
                 id="cvv2-num"
                 type="number"
-                class="form-input"
+                className="form-input"
               />
             </div>
           </div>
-          <div class="w-full! form-expiration" dir="ltr">
+          <div className="w-full! form-expiration" dir="ltr">
             <div>
-              <label for="yearExpiration-num" class="form-label">
+              <label htmlFor="yearExpiration-num" className="form-label">
                 سال انقضا:
               </label>
-              <div class="w-full">
+              <div className="w-full">
                 <input
+                  value={expireYear}
+                  onChange={(e) => setExpireYear(e.target.value)}
                   id="yearExpiration-num"
                   type="number"
                   placeholder="**"
-                  class="form-input"
+                  className="form-input"
                 />
               </div>
             </div>
             <div>
-              <label for="monthExpiration-num" class="form-label">
+              <label htmlFor="monthExpiration-num" className="form-label">
                 ماه انقضا:
               </label>
-              <div class="w-full">
+              <div className="w-full">
                 <input
+                  value={expireMonth}
+                  onChange={(e) => setExpireMonth(e.target.value)}
                   id="monthExpiration-num"
                   type="number"
                   placeholder="**"
-                  class="form-input"
+                  className="form-input"
                 />
               </div>
             </div>
@@ -125,12 +155,12 @@ function App() {
           <button id="cancel-button">انصراف</button>
           <button id="submit-button">تائید و پرداخت</button>
         </div>
-        <div class="text-yellow-600 rounded-lg border border-yellow-300 text-xs space-y-1.5 p-3 bg-yellow-500/10 w-full border-t">
-          <p class="">* تمامی فیلد ها اجباری هستند</p>
-          <p class="">
+        <div className="text-yellow-600 rounded-lg border border-yellow-300 text-xs space-y-1.5 p-3 bg-yellow-500/10 w-full border-t">
+          <p className="">* تمامی فیلد ها اجباری هستند</p>
+          <p className="">
             * جهت جلوگیری از باطل شدن کارت, اطلاعات خود را با دقت وارد نمائید
           </p>
-          <p class="">* تمامی اطلاعات برای سامانه سبز پی محفوظ می‌باشد</p>
+          <p className="">* تمامی اطلاعات برای سامانه محفوظ می‌باشد</p>
         </div>
       </div>
 
